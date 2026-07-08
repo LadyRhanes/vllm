@@ -1,0 +1,37 @@
+# requirements-vllm.txt
+#
+# SEPARATE environment for vLLM testing/serving — do NOT install alongside
+# the main training requirements.txt in the same environment.
+#
+# Why this file exists: installing vllm into the same environment as the
+# training stack (transformers==4.47.0, torch, bitsandbytes, peft,
+# accelerate, etc.) causes cascading dependency conflicts — vllm pulls its
+# own required versions of numpy/scipy/transformers/torch that can
+# silently break the training environment's pinned versions, and trying to
+# reconcile them by hand leads to a long chain of one-fix-breaks-another
+# errors (numpy -> scipy -> scikit-learn -> transformers -> ...).
+#
+# USAGE:
+#   Fresh Lightning AI studio (or fresh conda env), separate from training:
+#     pip install -r requirements-vllm.txt
+#
+#   Then copy over ONLY these files from the main repo (not the full
+#   training stack):
+#     - modelling.py            (the restructured LoraMoeForCausalLM version)
+#     - configuration_lora_moe.py
+#     - peft_experts.py
+#     - training_config.py      (just for MODEL_ID)
+#     - merge_lora_experts.py
+#     - verify_restructure.py
+#     - test_vllm_transformers_backend.py
+#     - make_test_model.py
+#
+#   Do NOT install requirements.txt (the training one) in this environment.
+
+vllm
+torch
+transformers
+huggingface_hub
+python-dotenv
+safetensors
+accelerate
