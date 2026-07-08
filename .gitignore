@@ -1,0 +1,22 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Log files
+*.log
+
+# Dataset ZIPs
+*.zip
+
+# Output folders
+test_model_output/
+verify_restructure_output/
+isolate_output/
+outputs/
+
+# VS Code settings
+.vscode/
+
+# Pytest cache
+.pytest_cache/
+.cache/
